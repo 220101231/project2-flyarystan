@@ -1,0 +1,20 @@
+name,meaning,type,unit,allowed_range,missing_value_code
+flight_id,Unique simulated flight number,text,-,FS000001-FS0nnnnn,none
+flight_date,Date of scheduled departure,date,YYYY-MM-DD,2026-01-01..2026-08-31,none (rows with bad date: 0)
+aircraft_id,Anonymised aircraft code,categorical,-,AC01..AC08,none
+route,Origin-destination pair,categorical,-,12 directed routes via ALA,none
+origin,Departure airport (IATA),categorical,-,"ALA,NQZ,CIT,SCO,AKX,GUW",none
+destination,Arrival airport (IATA),categorical,-,"ALA,NQZ,CIT,SCO,AKX,GUW",none
+distance_km,Great-circle distance origin-destination,numeric,km,500..2600,none
+sched_dep_time,Scheduled departure time,time,HH:MM,05:00..23:59,none
+rotation_no,Order of this flight in the aircraft's day (1 = first),numeric,count,1..6,none
+planned_turnaround_min,Planned minutes on ground before this flight,numeric,minutes,"30,35,40,45,60,90",empty = unknown (rotation 1: not applicable)
+prev_arr_delay_min,Arrival delay of the previous flight of the same aircraft,numeric,minutes,-30..200,empty = rotation 1 (no previous flight)
+weather_flag,"1 = bad weather at the airport (snow, fog, wind), 0 = normal",binary,0/1,"0,1",empty = unknown (3% of rows)
+dep_delay_min,TARGET. Actual minus scheduled departure; negative = early,numeric,minutes,-30..600 (clean max 134),empty = dropped (codes -999 and 1440 removed)
+month,Month number of flight_date (derived),numeric,1-12,1..8,none
+dep_hour,Hour of scheduled departure (derived),numeric,hour,5..23,none
+season,"winter (Jan-Feb), spring (Mar-May), summer (Jun-Aug) (derived)",categorical,-,3 values,none
+rotation_group,1st / 2nd / 3rd+ (derived from rotation_no),categorical,-,3 values,none
+is_delayed15,1 if dep_delay_min > 15 (not 'on time' by the OTP definition),binary,0/1,"0,1",none
+turnaround_group,tight(<=35) / loose(>35) planned turnaround (derived),categorical,-,2 values,empty when turnaround unknown or rotation 1
